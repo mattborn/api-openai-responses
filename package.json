@@ -1,0 +1,22 @@
+{
+  "name": "api-openai-responses",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Matt Born",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "deploy": "gcloud functions deploy openai-responses --allow-unauthenticated --no-gen2 --runtime=nodejs20 --trigger-http",
+    "dev": "env-cmd npx functions-framework --target=openai-responses",
+    "test": "node test"
+  },
+  "dependencies": {
+    "@google-cloud/functions-framework": "^4.0.0",
+    "openai": "^6.8.1",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "env-cmd": "^11.0.0"
+  }
+}
